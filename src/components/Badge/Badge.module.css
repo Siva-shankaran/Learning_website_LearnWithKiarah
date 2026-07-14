@@ -1,0 +1,75 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-full);
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+/* ── Sizes ──────────────────────────────────────────────── */
+.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.md {
+  padding: 0.35rem 0.65rem;
+  font-size: var(--text-sm);
+}
+
+/* ── Variants ───────────────────────────────────────────── */
+.default {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+.primary {
+  background-color: var(--color-primary-alpha);
+  color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .primary {
+  color: var(--color-primary-light);
+}
+
+.success {
+  background-color: var(--color-success-alpha);
+  color: var(--color-success);
+}
+
+.warning {
+  background-color: var(--color-warning-alpha);
+  color: var(--color-warning);
+}
+
+.error {
+  background-color: var(--color-error-alpha);
+  color: var(--color-error);
+}
+
+.info {
+  background-color: var(--color-info-alpha);
+  color: var(--color-info);
+}
+
+/* Difficulty semantic styling */
+.beginner {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.intermediate {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.advanced {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}

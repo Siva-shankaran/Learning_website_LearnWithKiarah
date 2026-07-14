@@ -1,0 +1,22 @@
+<svg width="64" height="64" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Glow background -->
+  <circle cx="100" cy="100" r="90" fill="#F5B400" opacity="0.15" />
+  
+  <!-- Bear Ears -->
+  <circle cx="55" cy="55" r="22" fill="#4B382A" />
+  <circle cx="55" cy="55" r="12" fill="#FFC0CB" opacity="0.7" />
+  <circle cx="145" cy="55" r="22" fill="#4B382A" />
+  <circle cx="145" cy="55" r="12" fill="#FFC0CB" opacity="0.7" />
+
+  <!-- Bear Head -->
+  <circle cx="100" cy="95" r="50" fill="#5C4033" />
+
+  <!-- Smart Glasses -->
+  <rect x="68" y="77" width="24" height="16" rx="6" stroke="#F5B400" strokeWidth="3.5" fill="none" />
+  <rect x="108" y="77" width="24" height="16" rx="6" stroke="#F5B400" strokeWidth="3.5" fill="none" />
+  <line x1="92" y1="85" x2="108" y2="85" stroke="#F5B400" strokeWidth="3.5" />
+
+  <!-- Snout -->
+  <ellipse cx="100" cy="108" rx="18" ry="12" fill="#D2B48C" />
+  <ellipse cx="100" cy="103" rx="6" ry="4" fill="#111827" />
+</svg>

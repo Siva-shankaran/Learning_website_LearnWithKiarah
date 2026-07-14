@@ -1,0 +1,54 @@
+.mobileNav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--color-surface-overlay);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-border);
+  z-index: var(--z-sticky);
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  gap: var(--space-1);
+  flex-grow: 1;
+  height: 100%;
+  transition: color var(--transition-fast);
+}
+
+.item:hover {
+  color: var(--color-text);
+}
+
+.activeItem {
+  composes: item;
+  color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .activeItem {
+  color: var(--color-primary-light);
+}
+
+.icon {
+  font-size: var(--text-xl);
+}
+
+@media (max-width: 768px) {
+  .mobileNav {
+    display: flex;
+  }
+}
