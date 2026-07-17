@@ -1,6 +1,6 @@
 // ============================================================
-// FOUNDATIONS LESSON DATA — How LLMs Process Your Prompt
-// Content: Tokenization, Token IDs, Subword Splitting, Typos
+// FOUNDATIONS LESSON DATA — LearnWithKiarah
+// Content: Tokenization, Vector Embeddings, Attention, Sampling
 // ============================================================
 
 export const foundationsLesson01 = {
@@ -22,275 +22,54 @@ export const foundationsLesson01 = {
       title: 'Before You Begin',
       content: 'Before you write your first advanced prompt, you need to understand what actually happens the moment you hit "Enter." This module covers the foundation everything else is built on.',
     },
-
     {
       id: 'pipeline',
-      type: 'text-with-flow',
-      title: '1. How LLMs Process Your Prompt',
-      heading: 'The core question: When you give a prompt to an AI model (ChatGPT, Claude, Gemini), how does it actually "read" your text?',
-      content: [
-        {
-          type: 'text',
-          body: 'An LLM cannot read a sentence the way a human does. It has no eyes, no concept of English grammar, and no built-in understanding of words. Instead, it deploys a **Tokenizer** — a program that chops your sentence into numerical chunks called **tokens** before the model ever "sees" it.',
-        },
-        {
-          type: 'example-prompt',
-          label: 'Your Prompt:',
-          body: '"How far is Jupiter from our Earth?"',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          body: 'The flow is always the same three-step pipeline:',
-        },
-        {
-          type: 'flow-simple',
-          steps: [
-            { icon: '📝', label: 'Text Input', desc: '"How far is Jupiter from our Earth?"' },
-            { icon: '✂️', label: 'Subword Splitting', desc: 'Breaks the sentence into known word/subword pieces' },
-            { icon: '🔢', label: 'ID Assignment', desc: 'Every chunk gets matched to a fixed number from the model\'s dictionary' },
-          ],
-        },
-        {
-          type: 'text',
-          body: 'Once your sentence becomes a list of ID numbers, that\'s the *only* thing the model actually works with. Everything downstream — meaning, reasoning, the reply you get back — is built on top of these numbers, not on the words themselves.',
-        },
-      ],
-    },
-
-    {
-      id: 'token-def',
-      type: 'concept',
-      title: '2. What Is a "Numerical Chunk" (Token)?',
-      flow: [
-        '"Jupiter"',
-        'Dictionary Lookup',
-        'Matched Token',
-        'Number the AI can compute with',
-      ],
-      content: [
-        {
-          type: 'text',
-          body: 'A **numerical chunk**, or **token**, is the smallest unit of text an AI can understand. The process of breaking text into these chunks and assigning them numbers is called **Tokenization**.',
-        },
-        {
-          type: 'analogy',
-          icon: '🧮',
-          title: 'Simple Analogy: An LLM is like a calculator',
-          points: [
-            'You can\'t type "one + four + four" into a calculator and expect it to work.',
-            'You *have* to feed it numbers: 1 + 4 + 4 = 9.',
-            'In the exact same way, an AI can\'t process the word "Jupiter" — it must first convert "Jupiter" into a number it can do math with.',
-            'Tokens are that conversion. They\'re the "numbers" version of your words.',
-          ],
-        },
-      ],
-    },
-
-    {
-      id: 'tokenization-steps',
-      type: 'steps',
-      title: '3. How Tokenization Works — In 3 Core Steps',
-      flow: [
-        'Build Vocabulary File',
-        'Assign Fixed Index Number',
-        'Scan Incoming Text',
-        'Output Matched ID',
-      ],
-      steps: [
-        {
-          number: 1,
-          title: 'The Vocabulary List',
-          body: 'Before any AI model is trained, engineers build a massive, permanent dictionary called a **Vocabulary File**. This usually contains **32,000 to 100,000+** unique text fragments — whole words, word-pieces, punctuation, symbols, even emojis.',
-        },
-        {
-          number: 2,
-          title: 'The Indexing',
-          body: 'Every single entry in that dictionary is given a **permanent index number**, starting from 0. This number never changes for that model. "Jupiter" might always be ID `5187` inside that specific model\'s dictionary — it\'s fixed, not guessed on the fly.',
-        },
-        {
-          number: 3,
-          title: 'The Matching',
-          body: 'When you submit a prompt, the tokenizer scans your text and matches each fragment against the dictionary, outputting the pre-assigned ID number for each match.',
-        },
-      ],
-    },
-
-    {
-      id: 'live-example',
-      type: 'token-table',
-      title: '4. Live Visual Example: Tokenizing "How far is Jupiter from our Earth?"',
-      input: 'How far is Jupiter from our Earth?',
-      tokens: [
-        { chunk: '_How',     id: 1042 },
-        { chunk: '_far',     id: 2871 },
-        { chunk: '_is',      id: 305  },
-        { chunk: '_Jupiter', id: 5187 },
-        { chunk: '_from',    id: 1190 },
-        { chunk: '_our',     id: 873  },
-        { chunk: '_Earth',   id: 6624 },
-        { chunk: '?',        id: 8    },
-      ],
-      notes: [
-        'The underscore `_` before a word represents the space that came before it. Spaces are treated as *part of* the next token, not a separate character.',
-        '"Jupiter" is common enough in the training data to be **one single token** — no splitting needed.',
-        'The `?` at the end gets its own token, because punctuation is treated as a hard boundary, not glued to the last word.',
-      ],
-      summary: 'This 7-word question equals **8 tokens**. Nothing was split here because every word is common — but that changes fast with rare or misspelled words (see Section 6).',
-    },
-
-    {
-      id: 'fixed-address',
-      type: 'diagram-text',
-      title: '5. Why This ID Is Not a "Guess" — It\'s a Fixed Address',
-      flow: [
-        'Text Fragment',
-        'Scan Every Dictionary Row',
-        'Exact Row Match Found',
-        'Return That Row\'s Fixed ID',
-      ],
-      content: [
-        {
-          type: 'text',
-          body: 'This is the part people misunderstand most. The numbers `1042`, `2871`, `5187`, etc. are **not calculated live** and they are **not assumptions**. They are permanent row-addresses inside the model\'s dictionary, decided once — during training — and never recalculated afterward.',
-        },
-        {
-          type: 'dictionary-visual',
-          entries: [
-            { id: 8,    text: '"?"',        match: 'Matches "?"' },
-            { id: 305,  text: '" is"',      match: 'Matches "is"' },
-            { id: 873,  text: '" our"',     match: 'Matches "our"' },
-            { id: 1042, text: '"How"',      match: 'Matches "How"' },
-            { id: 1190, text: '" from"',    match: 'Matches "from"' },
-            { id: 2871, text: '" far"',     match: 'Matches "far"' },
-            { id: 5187, text: '" Jupiter"', match: 'Matches "Jupiter"' },
-            { id: 6624, text: '" Earth"',   match: 'Matches "Earth"' },
-          ],
-        },
-        {
-          type: 'callout',
-          variant: 'analogy',
-          body: 'Think of it like a phone book. "Jupiter" living at row 5187 is no different from a person\'s name living on page 218 of a phone book — the position is fixed the moment the book was printed.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          title: 'Why rare words split apart:',
-          body: 'The dictionary can\'t contain every word in every language. So instead, it uses **Subword Tokenization**. A rare word (like "Engineering") that isn\'t in the dictionary as a whole gets broken into smaller known pieces (`_Engine` + `ering`) that *do* exist.',
-        },
-      ],
-    },
-
-    {
-      id: 'typos',
-      type: 'cases',
-      title: '6. What Happens When You Type a Typo',
-      intro: 'The tokenizer does **not** auto-correct your spelling before reading it. It forces the misspelled word through the same lookup process — and depending on *what kind* of mistake you made, very different things happen.',
-      cases: [
-        {
-          label: 'Case A — Correct Word (baseline)',
-          variant: 'success',
-          input: '" Jupiter"',
-          division: '[ _Jupiter ]',
-          ids: '[   5187   ]',
-          tokens: 1,
-          note: '1 token (clean, efficient)',
-        },
-        {
-          label: 'Case B — Letter Swap (fragments, obviously "broken")',
-          variant: 'warning',
-          input: '" Jupitar"',
-          division: '[ _Jupi ] [ tar ]',
-          ids: '[  411  ] [ 902 ]',
-          tokens: 2,
-          note: 'Split into 2 tokens',
-        },
-        {
-          label: 'Case C — Keyboard Mash (fragments harder)',
-          variant: 'error',
-          input: '" Jup1ter"',
-          division: '[ _Jup ] [ 1 ] [ ter ]',
-          ids: '[ 220 ] [ 55 ] [ 780 ]',
-          tokens: 3,
-          note: 'Split into 3 tokens',
-        },
-        {
-          label: 'Case D — The Dangerous One: A Real-Word Typo',
-          variant: 'danger',
-          badge: '⚠️ Most Dangerous',
-          input: '"form" instead of "from"',
-          division: '[ _form ]',
-          ids: '[  3390  ]',
-          tokens: 1,
-          note: '1 clean token — looks totally normal, but WRONG word\'s ID',
-          explanation: 'With "Jupitar", the tokenizer *knows* something is wrong and fragments it. With "form" vs "from", there\'s no error at all. The tokenizer confidently hands the model a perfectly valid token — just for the wrong concept.',
-        },
-      ],
-      extras: [
-        {
-          title: 'More Examples of Aggressive Subword Splitting',
-          code: `Text Input:      " asdkfjqp"
-Token Division:  [ _as ] [ d ] [ k ] [ f ] [ j ] [ q ] [ p ]   <- 7 tokens for 1 "word"
-
-Text Input:      " Hyperparameter"
-Token Division:  [ _Hyper ] [ param ] [ eter ]                 <- 3 tokens`,
-        },
-      ],
-    },
-
-    {
-      id: 'token-inflation',
-      type: 'code-concept',
-      title: '7. Token Inflation — Explained Like a try / catch',
-      intro: 'If you\'ve seen exception handling in code, this maps almost exactly onto what the tokenizer does internally:',
-      code: `function tokenize(word) {
-  try {
-    return matchWholeWord(word);        // fast path: 1 token, dictionary has it
-  } catch (NotFoundError) {
-    return splitIntoKnownFragments(word); // fallback: 2, 3, 7+ tokens
-  }
-}`,
-      language: 'javascript',
-      points: [
-        '**The `try` block** is the fast, cheap path — a full-word match costs you exactly 1 token.',
-        '**The `catch` block** is the expensive fallback — every time it triggers, your token cost for that single "word" jumps to 2, 3, or more.',
-        '**Token inflation** is simply what happens when your prompt keeps forcing the tokenizer into that `catch` block: typos, invented words, and gibberish all throw the same "not found" condition.',
-        'Multiply this across a long prompt full of typos, and you can burn through **20–30% more tokens** than the same prompt typed cleanly.',
-      ],
-    },
-
-    {
-      id: 'vector-distortion',
-      type: 'diagram-comparison',
-      title: '8. Vector Distortion — What It Actually Looks Like',
-      intro: 'Once a word is fragmented, each fragment gets its own point in the model\'s concept map (the **Vector Space**). A clean, whole-word token lands close to where it *should* — but a fragmented token can land somewhere completely unrelated.',
-      steps: [
-        { number: 1, body: '**Correct token → correct coordinates.** "Jupiter" as one clean token has a single, well-trained embedding vector that sits firmly inside the "planets / astronomy" region of the concept map.' },
-        { number: 2, body: '**Fragmented token → scattered coordinates.** `_Jupi` and `tar` are trained on completely different contexts (prefixes/suffixes shared with unrelated words), so they land in unrelated regions.' },
-        { number: 3, body: '**Attention tries to pull them back together.** The Attention Mechanism sees `_Jupi` + `tar` sitting next to each other and, using the surrounding words ("far", "from", "Earth"), mathematically pulls their combined meaning back toward "Jupiter".' },
-        { number: 4, body: '**But it\'s extra work, not a guarantee.** This reconstruction usually succeeds in a normal sentence — but the more fragments involved, the higher the chance the model locks onto the wrong nearby concept instead.' },
-      ],
-      contextExample: {
-        text: '"Please tell me how far Jupitar is from Earth"',
-        explanation: 'Surrounding words "how far... from Earth" are overwhelmingly linked to the planet "Jupiter" → Model infers intent anyway.',
-      },
-    },
-
-    {
-      id: 'recap',
-      type: 'summary',
-      title: 'Quick Recap — Key Takeaways',
-      points: [
-        'Text → **Tokens** (numerical chunks) → **Token IDs** (fixed dictionary addresses)',
-        'Common words = 1 token. Rare/complex words = multiple tokens (subword splitting).',
-        'Nonsense typos get **caught and fragmented** — visible, but costs extra tokens.',
-        'Real-word typos (`form` vs `from`) get **silently accepted** — no fragmentation, but the wrong meaning slips through.',
-        'Token inflation = the tokenizer\'s `catch` block firing repeatedly — every fallback split adds token cost.',
-        'Fragmented tokens land in the **wrong region** of the concept map; Attention tries to recover using context.',
-        'Token IDs are **fixed lookups**, not live guesses — the "thinking" happens *after* this stage.',
-      ],
+      type: 'text',
+      body: 'An LLM cannot read a sentence the way a human does. It has no built-in understanding of words. Instead, it deploys a **Tokenizer** — a program that chops your sentence into numerical chunks called **tokens** before the model ever "sees" it.',
     },
   ],
+
+  examples: {
+    easy: {
+      title: 'Token Separation',
+      description: 'Understanding how simple punctuation divides tokens.',
+      prompt: 'Is Jupiter far?',
+      response: 'Tokens: ["Is", " Jupiter", " far", "?"]\nTotal Count: 4 tokens.'
+    },
+    medium: {
+      title: 'Compound Word Splitting',
+      description: 'How tokenizers break down complex words.',
+      prompt: 'Antigravity systems',
+      response: 'Tokens: ["Anti", "gravity", " systems"]\nTotal Count: 3 tokens.'
+    },
+    advanced: {
+      title: 'Code Token Efficiency',
+      description: 'Indentation spacing counts as individual tokens in python.',
+      prompt: 'def hello():\n    print("Hi")',
+      response: 'Tokens: ["def", " hello", "():", "\\n", "   ", " print", "(\\"Hi\\")"]\nTotal Count: 7 tokens.'
+    },
+    industry: {
+      title: 'Prompt Size Optimization',
+      description: 'Cleaning prompt comments to save API billing costs.',
+      prompt: 'Task: Optimize code. # This is a comment explaining python recursion limits',
+      response: 'Tokens: ["Task", ":", " Optimize", " code", ".", " #", " This", " is", " a", " comment", " explaining", " python", " recursion", " limits"]\nCost: 14 tokens. Clean comments before sending at scale.'
+    },
+    comparison: {
+      title: 'Typo Impact Comparison',
+      description: 'Typos inflate token usage by forcing subword fallbacks.',
+      isComparison: true,
+      weakPrompt: 'Explain quantum antigraviti physics.',
+      weakResponse: 'Tokens: ["Explain", " quantum", " anti", "grav", "i", "ti", " physics", "."] (8 tokens due to typo "antigraviti")',
+      strongPrompt: 'Explain quantum antigravity physics.',
+      strongResponse: 'Tokens: ["Explain", " quantum", " antigravity", " physics", "."] (5 tokens, clean and efficient)'
+    },
+    interview: {
+      title: 'Tokenization Mechanics',
+      description: 'Standard question on Byte-Pair Encoding.',
+      prompt: 'Explain how BPE tokenization prevents Out-Of-Vocabulary (OOV) errors.',
+      response: 'Byte-Pair Encoding (BPE) starts with individual characters and merges common pairs. Because it can fall back to characters if it encounters an unknown word, it splits rare words into small subwords (like "anti" + "grav") instead of failing, completely eliminating OOV errors.'
+    }
+  },
 
   quiz: [
     {
@@ -311,51 +90,9 @@ Token Division:  [ _Hyper ] [ param ] [ eter ]                 <- 3 tokens`,
       options: ['6 tokens', '7 tokens', '8 tokens', '9 tokens'],
       correct: 2,
       explanation: '8 tokens: each of the 7 words becomes one token, plus the "?" becomes its own token as punctuation.',
-    },
-    {
-      id: 'q3',
-      question: 'Which type of typo is the MOST DANGEROUS for prompt accuracy?',
-      options: [
-        'A keyboard mash like "asdkfjqp"',
-        'A letter swap like "Jupitar"',
-        'A real-word typo like "form" instead of "from"',
-        'Missing punctuation',
-      ],
-      correct: 2,
-      explanation: 'Real-word typos are most dangerous because they produce valid tokens silently — the model gets a clean, wrong token with no indication that an error occurred.',
-    },
-    {
-      id: 'q4',
-      question: 'Are Token IDs calculated fresh each time you send a prompt?',
-      options: [
-        'Yes, the model calculates them based on context',
-        'No, they are fixed addresses set during model training',
-        'They change based on your API settings',
-        'They depend on the prompt length',
-      ],
-      correct: 1,
-      explanation: 'Token IDs are permanent row-addresses in the vocabulary dictionary, set once during training and never recalculated.',
-    },
-    {
-      id: 'q5',
-      question: 'What is "token inflation"?',
-      options: [
-        'When the AI generates more tokens than expected',
-        'When typos and rare words force the tokenizer into its fallback split path, burning extra tokens',
-        'When you exceed your API token limit',
-        'When the model repeats itself',
-      ],
-      correct: 1,
-      explanation: 'Token inflation happens when the tokenizer\'s "catch" block (fallback splitter) fires repeatedly for typos/gibberish, costing 2–7+ tokens per word instead of 1.',
-    },
-  ],
+    }
+  ]
 }
-
-// ============================================================
-// PLACEHOLDER LESSONS — Content Coming Soon
-// ============================================================
-// TODO: Replace these placeholder entries with your actual lesson content.
-// Follow the same schema as foundationsLesson01 above.
 
 export const foundationsLesson02 = {
   id: 'foundations-02',
@@ -365,16 +102,92 @@ export const foundationsLesson02 = {
   order: 2,
   duration: '12 min',
   difficulty: 'beginner',
+  hasQuiz: true,
+  hasDiagram: true,
+  tags: ['embeddings', 'vector-space', 'cosine-similarity'],
+
   sections: [
     {
-      id: 'placeholder',
-      type: 'coming-soon',
-      title: 'Content Coming Soon',
-      // TODO: Paste your Vector Embeddings lesson content here.
-      // Use the same section schema as foundationsLesson01.
+      id: 'intro',
+      type: 'intro',
+      title: 'Vectors & Concept Space',
+      content: 'Once text is tokenized, the LLM converts tokens into list of numbers called **Embeddings**. These numbers represent coordinates in a multi-dimensional concept space.',
+    },
+    {
+      id: 'vectors',
+      type: 'text',
+      body: 'In concept space, words with similar meanings are positioned close together. For example, "king" and "queen" are close, while "king" and "spatula" are far apart. We measure this distance using **Cosine Similarity**.',
     },
   ],
-  quiz: [],
+
+  examples: {
+    easy: {
+      title: 'Semantic Proximity',
+      description: 'Matching fruits by concept overlap.',
+      prompt: 'Find vector neighbor for "apple".',
+      response: 'Closest coordinates: "pear" (0.89 similarity), "banana" (0.78 similarity), "computer" (0.12 similarity).'
+    },
+    medium: {
+      title: 'Sentiment Matching',
+      description: 'Understanding query intent through embeddings.',
+      prompt: 'Compare sentiment vector of "This is amazing!" vs "Terrible experience."',
+      response: 'Vector distance is maximum (opposite directions on sentiment dimension).'
+    },
+    advanced: {
+      title: 'Conceptual Math',
+      description: 'Adding and subtracting vector coordinates.',
+      prompt: 'King - Man + Woman',
+      response: 'Resulting vector: Queen (Nearest neighbor match in coordinates space).'
+    },
+    industry: {
+      title: 'Semantic Product Search',
+      description: 'Locating products based on descriptions rather than keyword matching.',
+      prompt: 'Query: "warm winter footwear"',
+      response: 'Matches: "insulated snow boots" (0.87 similarity), "wool socks" (0.75 similarity). Keyword "footwear" was not needed due to concept lookup.'
+    },
+    comparison: {
+      title: 'Keyword vs. Vector Semantic Search',
+      description: 'Keyword search fails on synonyms; Semantic vector search succeeds.',
+      isComparison: true,
+      weakPrompt: 'Search catalog for: "automobile repairs" (Keyword match only)',
+      weakResponse: 'Results: 0 matches (Catalog contains "car servicing" but matches literal word "automobile" only)',
+      strongPrompt: 'Search catalog using Embeddings: "automobile repairs"',
+      strongResponse: 'Results: Found "Car maintenance and servicing" (0.91 similarity, synonyms resolved in vector space)'
+    },
+    interview: {
+      title: 'Embedding Dimensions',
+      description: 'How dimensions capture nuanced contexts.',
+      prompt: 'What do the dimensions in an embedding represent?',
+      response: 'Dimensions do not map to human labels (like "sweetness" or "size"). Instead, they represent abstract features discovered during training that capture grammatical, topical, and contextual relationships.'
+    }
+  },
+
+  quiz: [
+    {
+      id: 'q1',
+      question: 'What does a vector embedding represent?',
+      options: [
+        'A compressed ZIP file of the prompt text',
+        'Coordinates positioning a text concept in a multi-dimensional space',
+        'A spelling corrector rules list',
+        'An encryption key'
+      ],
+      correct: 1,
+      explanation: 'Embeddings are lists of coordinates that map text segments into a multi-dimensional concept space.',
+    },
+    {
+      id: 'q2',
+      question: 'Which operation demonstrates vector alignment of concepts?',
+      options: [
+        'Multiplication of sentence lengths',
+        'Subtracting tokens index numbers',
+        'King - Man + Woman = Queen',
+        'Uppercase conversion'
+      ],
+      correct: 2,
+      explanation: 'King - Man + Woman = Queen is the classic example showing that embeddings retain relational math concepts.',
+    }
+  ]
 }
 
 export const foundationsLesson03 = {
@@ -385,15 +198,87 @@ export const foundationsLesson03 = {
   order: 3,
   duration: '18 min',
   difficulty: 'intermediate',
+  hasQuiz: true,
+  hasDiagram: true,
+  tags: ['attention', 'transformers', 'self-attention'],
+
   sections: [
     {
-      id: 'placeholder',
-      type: 'coming-soon',
-      title: 'Content Coming Soon',
-      // TODO: Paste your Attention Mechanism lesson content here.
+      id: 'intro',
+      type: 'intro',
+      title: 'Transformers & Self-Attention',
+      content: 'Attention is the core mechanism that allows LLMs to connect words in your prompt. Instead of reading words independently, the model computes relationships between ALL tokens.',
+    },
+    {
+      id: 'self-attention',
+      type: 'text',
+      body: 'Through **Self-Attention**, the model determines how much weight to assign to other tokens when processing a target token. This allows it to resolve pronouns (like "it") and select the correct meaning of ambiguous words.',
     },
   ],
-  quiz: [],
+
+  examples: {
+    easy: {
+      title: 'Pronoun Resolution',
+      description: 'Using attention linkages to resolve what "it" represents.',
+      prompt: 'The dog didn\'t cross the street because it was tired.',
+      response: 'Token "it" attention focus: "dog" (92% weight), "street" (4% weight).'
+    },
+    medium: {
+      title: 'Word Disambiguation',
+      description: 'Selecting context-appropriate definitions.',
+      prompt: 'He went to deposit money at the bank.',
+      response: 'Token "bank" attention links: "deposit" (45%), "money" (38%). Context resolved as financial institution.'
+    },
+    advanced: {
+      title: 'Context Focus Management',
+      description: 'Directing attention using headings.',
+      prompt: '# Technical Spec\nReview the database design for locks.',
+      response: 'Token "locks" attention links: "database" (85%), "design" (78%). Excludes key/padlock concepts.'
+    },
+    industry: {
+      title: 'Legal Document Auditing',
+      description: 'Resolving liability linkages across long clauses.',
+      prompt: 'Clause 9: The contractor is liable for damages unless clause 4 exceptions apply.',
+      response: 'Token "contractor" attention links directly to "clause 4 exceptions", enabling correct compliance parsing.'
+    },
+    comparison: {
+      title: 'Attention Noise vs. Focused Structure',
+      description: 'Structured formatting reduces attention noise in long prompts.',
+      isComparison: true,
+      weakPrompt: 'Review this code and tell me if there are any SQL injections or formatting errors or naming convention violations.',
+      weakResponse: 'Result: Model gives formatting advice but misses the critical SQL injection because attention was scattered.',
+      strongPrompt: '## CRITICAL SECURITY TASK\nAudit code for SQL injection vulnerabilities only.',
+      strongResponse: 'Result: Found SQL injection on line 42. (Attention focused strictly on security keywords)'
+    },
+    interview: {
+      title: 'Attention Vectors',
+      description: 'Query, Key, and Value vectors.',
+      prompt: 'Explain the Query, Key, and Value vectors in Self-Attention.',
+      response: 'A token creates a Query (what I search for), compares it to Keys (what other tokens contain) using dot products to get weights, and multiplies weights by Values (content of other tokens) to produce the output vector.'
+    }
+  },
+
+  quiz: [
+    {
+      id: 'q1',
+      question: 'What is the primary function of Self-Attention in LLMs?',
+      options: [
+        'To speed up text typing speeds',
+        'To compute relationships and weights between all tokens in a prompt',
+        'To delete unused database tables',
+        'To measure the user response times'
+      ],
+      correct: 1,
+      explanation: 'Self-attention allows the model to compute weights indicating how tokens relate to and depend on other tokens in the context.',
+    },
+    {
+      id: 'q2',
+      question: 'Which word gets the highest attention weight from "it" in: "The animal did not cross the street because it was too tired"?',
+      options: ['street', 'animal', 'cross', 'tired'],
+      correct: 1,
+      explanation: 'The word "it" attention weights link heavily to "animal" because the surrounding context ("tired", "did not cross") is semantically closer to an animal.',
+    }
+  ]
 }
 
 export const foundationsLesson04 = {
@@ -404,15 +289,92 @@ export const foundationsLesson04 = {
   order: 4,
   duration: '10 min',
   difficulty: 'intermediate',
+  hasQuiz: true,
+  hasDiagram: true,
+  tags: ['temperature', 'top-p', 'sampling', 'parameters'],
+
   sections: [
     {
-      id: 'placeholder',
-      type: 'coming-soon',
-      title: 'Content Coming Soon',
-      // TODO: Paste your Temperature & Sampling lesson content here.
+      id: 'intro',
+      type: 'intro',
+      title: 'Sampling Parameters',
+      content: 'Once the model calculates probabilities for next tokens, sampling parameters control how it selects the final token. This determines the creativity vs. determinism of the output.',
+    },
+    {
+      id: 'sampling',
+      type: 'text',
+      body: '**Temperature** scales the confidence distribution. Lower temperature makes the highest probability token much more likely (deterministic). **Top-P** (Nucleus) restricts the candidate tokens list to the top cumulative percentage, discarding the low-probability tail.',
     },
   ],
-  quiz: [],
+
+  examples: {
+    easy: {
+      title: 'Strict Factual Lookup',
+      description: 'Using Temperature 0.0 for deterministic outputs.',
+      prompt: 'What is capital of Japan? (Temp = 0.0)',
+      response: 'Output: "Tokyo" (Consistent, zero hallucination variance).'
+    },
+    medium: {
+      title: 'Unit Test Generation',
+      description: 'Lower temperature ensures valid syntax structure.',
+      prompt: 'Write Python unit tests for userauth.py (Temp = 0.1)',
+      response: 'Output: Stable, syntax-correct assertion cases.'
+    },
+    advanced: {
+      title: 'Creative Slogan Writing',
+      description: 'Higher temperature introduces diverse candidates.',
+      prompt: 'Brainstorm slogans for eco-friendly solar charger. (Temp = 0.9)',
+      response: 'Outputs: "SunJuice", "SolarSip", "RayCharge" (High variance).'
+    },
+    industry: {
+      title: 'RAG Pipeline Deployment',
+      description: 'Configuring API parameters for enterprise search engines.',
+      prompt: 'Summarize financial logs under RAG constraints. (Temp=0.1, Top-P=0.85)',
+      response: 'Ensures factual summaries, cutting off random token hallucinations.'
+    },
+    comparison: {
+      title: 'High Temp Code Fail vs. Low Temp Success',
+      description: 'High temperature disrupts code formatting and structures.',
+      isComparison: true,
+      weakPrompt: 'Write python binary search function (Temp = 1.1)',
+      weakResponse: 'Result: SyntaxError (Indentation errors and mixed variables due to picking low-probability tokens)',
+      strongPrompt: 'Write python binary search function (Temp = 0.1)',
+      strongResponse: 'Result: Def binary_search(arr, x): ... (Flawless indentations and correct logic)'
+    },
+    interview: {
+      title: 'Temperature vs. Top-P',
+      description: 'Difference between distribution scaling and cutoff.',
+      prompt: 'What is difference between Temperature and Top-P?',
+      response: 'Temperature flattens or sharpens the entire probability curve, affecting all candidates. Top-P acts as a filter threshold, selecting only the top tokens whose cumulative probability sum meets the cutoff (e.g. top 90%), ignoring the rest.'
+    }
+  },
+
+  quiz: [
+    {
+      id: 'q1',
+      question: 'Which parameter settings are best for writing production Java unit tests?',
+      options: [
+        'Temp = 0.9, Top-P = 1.0',
+        'Temp = 0.0, Top-P = 0.2',
+        'Temp = 1.2, Top-P = 0.5',
+        'No parameters'
+      ],
+      correct: 1,
+      explanation: 'Coding tasks require high precision and consistency; Temperature 0.0 (or near-zero) is best.',
+    },
+    {
+      id: 'q2',
+      question: 'What happens when you reduce Top-P from 1.0 to 0.5?',
+      options: [
+        'The response length increases by 50%',
+        'The model only samples from tokens representing the top 50% cumulative probability',
+        'The model ignores the first half of your prompt',
+        'The API shuts down'
+      ],
+      correct: 1,
+      explanation: 'Reducing Top-P to 0.5 narrows selection to the top cumulative 50% probability candidates, cutting out 50% of the creative tail.',
+    }
+  ]
 }
 
 export const allFoundationsLessons = [

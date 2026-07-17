@@ -55,7 +55,9 @@ export function ProgressProvider({ children }) {
     const lesson = allLessons.find(l => l.id === lessonId)
     if (!lesson) return false
     if (lesson.order === 1) return true
-    const prev = allLessons.find(l => l.order === lesson.order - 1)
+    // Find previous lesson in the same module prefix (e.g. 'foundations-' or 'structures-')
+    const prefix = lessonId.split('-')[0]
+    const prev = allLessons.find(l => l.order === lesson.order - 1 && l.id.startsWith(prefix))
     return prev ? progress.completedLessons.includes(prev.id) : false
   }, [progress.completedLessons])
 

@@ -5,7 +5,7 @@ import { useProgress } from '../context/ProgressContext'
 import { roadmapModules, getAllLessons } from '../data/lessons/roadmap'
 import { Card } from '../components/Card/Card'
 import { Badge } from '../components/Badge/Badge'
-import { HoneyDatabase } from '../svg/HoneyDatabase'
+import { InteractiveRoadmap } from '../components/Roadmap/InteractiveRoadmap'
 import styles from './RoadmapPage.module.css'
 
 export function RoadmapPage() {
@@ -14,25 +14,6 @@ export function RoadmapPage() {
 
   const allLessons = getAllLessons()
   const progressPercent = getOverallProgress(allLessons.length)
-
-  const handleModuleClick = (module) => {
-    // If module is locked, do nothing
-    if (module.locked && module.order > 1) {
-      const prevModule = roadmapModules.find(m => m.order === module.order - 1)
-      const prevCompleted = prevModule && prevModule.lessons.every(l => isLessonComplete(l.id))
-      if (!prevCompleted) return
-    }
-
-    if (module.isPage) {
-      navigate(module.route)
-    } else if (module.lessons && module.lessons.length > 0) {
-      // Find first unlocked lesson in the module
-      const firstLesson = module.lessons.find(l => isLessonUnlocked(l.id, allLessons)) || module.lessons[0]
-      navigate(`/prompt-engineering/${module.id}/${firstLesson.id}`)
-    } else if (module.route) {
-      navigate(module.route)
-    }
-  }
 
   return (
     <div className={`${styles.wrapper} page-wrapper`}>
@@ -75,95 +56,8 @@ export function RoadmapPage() {
 
       {/* Visual Roadmap Timeline */}
       <section className={styles.timelineSection}>
-        <div className="container container--narrow">
-          <div className={styles.timeline}>
-            <div className={styles.timelineLine} />
-
-            {roadmapModules.map((module, idx) => {
-              // Determine if entire module is unlocked
-              // Module 1 is always unlocked. Subsequent modules are unlocked if previous modules lessons are all completed.
-              let moduleUnlocked = true
-              if (module.order > 1) {
-                const prevModule = roadmapModules.find(m => m.order === module.order - 1)
-                const prevCompleted = prevModule && (prevModule.isPage || (prevModule.lessons && prevModule.lessons.every(l => isLessonComplete(l.id))))
-                moduleUnlocked = prevCompleted
-              }
-
-              // Determine if module lessons are completed
-              const isModuleComplete =
-                module.lessons && module.lessons.length > 0 && module.lessons.every(l => isLessonComplete(l.id))
-
-              return (
-                <div
-                  key={module.id}
-                  className={`${styles.timelineNode} ${moduleUnlocked ? styles.unlockedNode : styles.lockedNode}`}
-                >
-                  {/* Timeline Marker */}
-                  <div className={styles.timelineMarker}>
-                    <div className={styles.markerCircle}>
-                      {isModuleComplete ? (
-                        <FiCheckCircle className={styles.markerCheckIcon} />
-                      ) : !moduleUnlocked ? (
-                        <FiLock className={styles.markerLockIcon} />
-                      ) : (
-                        <span className={styles.markerIcon}>{module.icon}</span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Timeline Card */}
-                  <div className={styles.timelineContent}>
-                    <Card
-                      onClick={() => handleModuleClick(module)}
-                      className={`${styles.moduleCard} ${!moduleUnlocked ? styles.cardLocked : ''}`}
-                      hoverEffect={moduleUnlocked}
-                    >
-                      <div className={styles.cardHeader}>
-                        <div>
-                          <Badge variant={module.isComingSoon ? 'default' : moduleUnlocked ? 'primary' : 'default'} className={styles.chapterBadge}>
-                            Chapter {module.order}
-                          </Badge>
-                          <h3 className={styles.moduleTitle}>{module.title}</h3>
-                        </div>
-                        {module.isComingSoon && <Badge variant="warning">Coming Soon</Badge>}
-                      </div>
-
-                      <p className={styles.moduleDesc}>{module.subtitle}</p>
-
-                      {/* Display lessons checklist inside cards */}
-                      {moduleUnlocked && module.lessons && module.lessons.length > 0 && (
-                        <div className={styles.lessonsPreview}>
-                          <div className={styles.previewDivider} />
-                          {module.lessons.map(lesson => {
-                            const completed = isLessonComplete(lesson.id)
-                            const lUnlocked = isLessonUnlocked(lesson.id, allLessons)
-
-                            return (
-                              <div key={lesson.id} className={styles.lessonRow}>
-                                <div className={styles.lessonTitleGroup}>
-                                  {completed ? (
-                                    <FiCheckCircle className={styles.lessonCheck} />
-                                  ) : !lUnlocked ? (
-                                    <FiLock className={styles.lessonLock} />
-                                  ) : (
-                                    <FiBookOpen className={styles.lessonOpen} />
-                                  )}
-                                  <span className={`${styles.lessonTitle} ${!lUnlocked ? styles.lessonTitleLocked : ''}`}>
-                                    {lesson.title}
-                                  </span>
-                                </div>
-                                <span className={styles.lessonDuration}>{lesson.duration}</span>
-                              </div>
-                            )
-                          })}
-                        </div>
-                      )}
-                    </Card>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+        <div className="container">
+          <InteractiveRoadmap />
         </div>
       </section>
     </div>

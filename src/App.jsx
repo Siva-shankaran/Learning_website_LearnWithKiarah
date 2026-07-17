@@ -39,10 +39,19 @@ export function App() {
                 <Route path="prompt-engineering/real-world" element={<RealWorldPage />} />
                 
                 {/* Course Layout with inner lessons */}
-                <Route path="prompt-engineering/:moduleId" element={<CourseLayout />}>
+                <Route path="prompt-engineering/foundations" element={<CourseLayout />}>
                   <Route path=":lessonId" element={<FoundationsPage />} />
-                  {/* Default redirect to first lesson if route matches module only */}
                   <Route index element={<Navigate to="foundations-01" replace />} />
+                </Route>
+                
+                <Route path="prompt-engineering/structures" element={<CourseLayout />}>
+                  <Route path=":lessonId" element={<FoundationsPage />} />
+                  <Route index element={<Navigate to="structures-01" replace />} />
+                </Route>
+                
+                <Route path="prompt-engineering/advanced" element={<CourseLayout />}>
+                  <Route path=":lessonId" element={<FoundationsPage />} />
+                  <Route index element={<Navigate to="advanced-01" replace />} />
                 </Route>
 
                 <Route path="construction" element={<ConstructionPage />} />

@@ -1,0 +1,404 @@
+.container {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  margin-block: var(--space-6) var(--space-8);
+  text-align: left;
+}
+
+.header {
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: var(--space-3);
+}
+
+.headerTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.headerTitleGroup h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  margin: 0;
+}
+
+.iconSettings {
+  color: var(--color-primary);
+}
+
+.headerDesc {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.innerWidget {
+  display: flex;
+  flex-direction: column;
+}
+
+.playgroundBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.helpText {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.input {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+/* ── Token Grid ────────────────────────────────────────── */
+.tokenDisplayGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 50px;
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.tokenCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+  background-color: var(--color-surface);
+}
+
+.tokenChunk {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.tokenId {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.metricsRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-3);
+}
+
+/* ── Sliders ───────────────────────────────────────────── */
+.slidersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ── Vector Coordinate Space Output ────────────────────── */
+.vectorResultBox {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.coordinatesTag {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.vectorWordMatch {
+  font-size: var(--text-sm);
+}
+
+.matchedConceptWord {
+  color: var(--color-primary-light);
+  font-size: var(--text-base);
+  margin-left: 4px;
+}
+
+/* ── Toggles ───────────────────────────────────────────── */
+.toggleRow {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.toggleBtn {
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggleBtnActive {
+  background-color: var(--color-primary-alpha);
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+/* ── Attention ─────────────────────────────────────────── */
+.attentionGrid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.wordCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sourceWord {
+  font-weight: var(--weight-bold);
+  font-size: var(--text-base);
+}
+
+.attentionArrow {
+  color: var(--color-primary-light);
+}
+
+.attentionWeightsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.attentionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-xs);
+  gap: var(--space-3);
+}
+
+.progressBarWrapper {
+  height: 8px;
+  flex-grow: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+/* ── Sampling Completions ──────────────────────────────── */
+.completionsBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.completionsLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.completionsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.completionItem {
+  font-size: var(--text-xs);
+  padding: 8px 12px;
+  background-color: var(--color-bg);
+  border-left: 3.5px solid var(--color-primary-light);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ── Composed Prompt Builder ───────────────────────────── */
+.builderControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  background-color: var(--color-bg);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.composedPromptBox {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.boxHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: var(--text-xs);
+}
+
+.copyBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: none;
+  color: var(--color-primary-light);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.copyBtn:hover {
+  background-color: var(--color-primary-alpha);
+}
+
+.promptCodeArea {
+  padding: var(--space-4);
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* ── Shot Simulator Result ────────────────────────────── */
+.shotResultWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.shotStats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ── CoT Logs ─────────────────────────────────────────── */
+.cotLog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.cotLogHeader {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.cotLogList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cotLogItem {
+  font-family: monospace;
+  font-size: 11px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ── Placeholder Playground ────────────────────────────── */
+.placeholderPlayground {
+  padding: var(--space-4);
+  background-color: rgba(99, 102, 241, 0.05);
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--color-primary-alpha);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  text-align: center;
+}
